@@ -10,18 +10,23 @@ struct PostView: View {
 		
 		formatter.dateTimeStyle = .named
 		formatter.unitsStyle = .abbreviated
-
+		
 		return formatter
 	}()
 	
 	var body: some View {
+		NavigationStack {
 		HStack(alignment: .top) {
 			AvatarView(url: post.author.avatarURL)
 			VStack(alignment: .leading) {
 				HStack {
-					Text(post.repostingAuthor?.handle ?? post.author.handle)
-						.font(.caption)
+					NavigationLink(destination: ProfileView()) {
+						Text(post.repostingAuthor?.handle ?? post.author.handle)
+							.font(.caption)
+							.foregroundStyle(Color.blue)
+					}
 					Text(formatter.localizedString(for: post.date, relativeTo: .now))
+						.font(.system(size: 15))
 				}
 				PostContentView(post: post)
 				PostStatusView(
@@ -34,6 +39,7 @@ struct PostView: View {
 			.padding(EdgeInsets(top: 0.0, leading: 4.0, bottom: 0.0, trailing: 0.0))
 		}
 	}
+}
 }
 
 #Preview {
