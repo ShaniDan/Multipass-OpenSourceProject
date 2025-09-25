@@ -8,13 +8,15 @@
 import SwiftUI
 
 
-// MARK: Need to write down the explanation what this view does
+// MARK: Shani - Need to write down the explanation what this view does
 struct ProfileView: View {
+	let handle: String
+	
     var body: some View {
 		Text("There should be a profile view here!")
     }
 }
 
 #Preview {
-    ProfileView()
+	ProfileView(handle: "")
 }

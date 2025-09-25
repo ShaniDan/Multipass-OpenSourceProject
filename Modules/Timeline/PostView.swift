@@ -20,13 +20,16 @@ struct PostView: View {
 			AvatarView(url: post.author.avatarURL)
 			VStack(alignment: .leading) {
 				HStack {
+					VStack {
 					NavigationLink(destination: ProfileView()) {
-						Text(post.repostingAuthor?.handle ?? post.author.handle)
-							.font(.caption)
+						Text(post.author.name)
+							.font(.system(size: 15))
 							.foregroundStyle(Color.blue)
 					}
+					Text(post.repostingAuthor?.handle ?? post.author.handle)
+						.font(.caption)
+				}
 					Text(formatter.localizedString(for: post.date, relativeTo: .now))
-						.font(.system(size: 15))
 				}
 				PostContentView(post: post)
 				PostStatusView(
