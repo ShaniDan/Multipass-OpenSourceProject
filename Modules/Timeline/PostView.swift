@@ -1,6 +1,7 @@
 import SwiftUI
 
 import CompositeSocialService
+import Reblog
 
 struct PostView: View {
 	let post: Post
@@ -21,7 +22,7 @@ struct PostView: View {
 			VStack(alignment: .leading) {
 				HStack {
 					VStack {
-					NavigationLink(destination: ProfileView()) {
+						NavigationLink(destination: ProfileView(accountId: post.author.handle)) {
 						Text(post.author.name)
 							.font(.system(size: 15))
 							.foregroundStyle(Color.blue)

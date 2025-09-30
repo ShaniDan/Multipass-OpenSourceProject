@@ -122,4 +122,20 @@ extension Client {
 		
 		return try decoder.decode(Status.self, from: data)
 	}
+// MARK: Shani added this function
+//	func getAccount(forUsername username: String) async throws -> Account {
+//		var components = baseComponents
+//		
+//		components.path = "/api/v1/users/\(username)"
+//		
+//		guard let url = components.url else {
+//			throw ClientError.malformedURL(components)
+//		}
+//		let (data, _) = try await URLSession.shared.data(from: url)
+//		return try JSONDecoder().decode(Account.self, from: data)
+//	}
+	
+	public func getAccount(forUsername username: String) async throws -> Account {
+		try await load(apiPath: "accounts/lookup", queryItems: [URLQueryItem(name: "screen_name", value: username)])
+	}
 }

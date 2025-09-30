@@ -127,14 +127,14 @@ extension Client {
 		)
 		
 		// MARK: Shani added profile function
-		public func getProfile(actor: String) async throws -> ProfileView {
-			try await load(
-				apiPath: "app.bsky.profile.getProfile",
-				queryItems: [
-					URLQueryItem(name: "actor", value: actor)
-				]
-			)
-		}
+//		public func getProfile(actor: String) async throws -> ProfileView {
+//			try await load(
+//				apiPath: "app.bsky.profile.getProfile",
+//				queryItems: [
+//					URLQueryItem(name: "actor", value: actor)
+//				]
+//			)
+//		}
 //
 //		load(apiPath: "app.bsky.feed.getTimeline")
 //		var components = baseComponents

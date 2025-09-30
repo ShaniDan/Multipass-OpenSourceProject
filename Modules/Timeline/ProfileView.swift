@@ -6,17 +6,28 @@
 //
 
 import SwiftUI
+import Reblog
+import MastodonAPI
+import CompositeSocialService
 
 
 // MARK: Shani - Need to write down the explanation what this view does
 struct ProfileView: View {
-	let handle: String
+	
+	@State private var account: Account?
+	let accountId: String
+	@EnvironmentObject var feedViewModel: FeedViewModel
 	
     var body: some View {
-		Text("There should be a profile view here!")
+		ScrollView {
+			if let account {
+				Text(account.displayName)
+				Text("There should be a profile view here!")
+			}
+		}
     }
 }
 
 #Preview {
-	ProfileView(handle: "")
+	ProfileView(accountId: "test")
 }
