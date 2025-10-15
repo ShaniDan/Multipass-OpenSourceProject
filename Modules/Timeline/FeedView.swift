@@ -3,20 +3,23 @@ import StableView
 import Storage
 import SwiftUI
 import UIUtility
+import MastodonAPI
 
 public struct FeedView: View {
 	@State private var model: FeedViewModel
 	@Environment(UserAccountStore.self) private var accountStore
 	@Environment(\.openURL) private var openURL
 	@State private var newPosition: ScrollPosition = .init(idType: Post.ID.self)
+	let client: Client
 
-	public init(secretStore: SecretStore, timelineStore: TimelineStore) {
+	public init(secretStore: SecretStore, timelineStore: TimelineStore, client: Client) {
 		self._model = State(
 			wrappedValue: FeedViewModel(
 				secretStore: secretStore,
 				timelineStore: timelineStore
 			)
 		)
+		self.client = client
 	}
 
 	public var body: some View {
@@ -24,7 +27,7 @@ public struct FeedView: View {
 		AnchoredList(items: model.posts, position: $model.positionAnchor) { post, row in
 			//		List(model.posts, id: \.self) { post in
 			PostView(
-				post: post,
+				post: post, client: client,
 				actionHandler: { action in
 					model.handlePostAction(action: action, post: post)
 				}

@@ -2,9 +2,11 @@ import SwiftUI
 
 import CompositeSocialService
 import Reblog
+import MastodonAPI
 
 struct PostView: View {
 	let post: Post
+	let client: Client
 	let actionHandler: PostStatusView.ActionHandler
 	@State private var formatter: RelativeDateTimeFormatter = {
 		let formatter = RelativeDateTimeFormatter()
@@ -22,7 +24,7 @@ struct PostView: View {
 			VStack(alignment: .leading) {
 				HStack {
 					VStack {
-						NavigationLink(destination: ProfileView(accountId: post.author.handle)) {
+						NavigationLink(destination: ProfileView(accountId: post.author.handle, client: client)) {
 						Text(post.author.name)
 							.font(.system(size: 15))
 							.foregroundStyle(Color.blue)
@@ -47,5 +49,5 @@ struct PostView: View {
 }
 
 #Preview {
-	PostView(post: Post.placeholder, actionHandler: { _ in })
+	PostView(post: Post.placeholder, client: .preview, actionHandler: { _ in })
 }
